@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Parent{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+</head>
+
+<body>
+    <center>
+        <h1 class="alert alert-success">Parent HTML Page</h1>
+    </center>
+    {% block body_block %}
+    <center>
+        <a href="{% url 'register' %}">Go to Register Page</a><br>
+        <a href="{% url 'login' %}">Go to Login Page</a>
+    </center>
+    {% endblock %}
+    <center>
+        <h1 class="alert alert-success">End Parent Block</h1>
+    </center>
+    <script src="{% static 'js/bootstrap.js' %}"></script>
+</body>
+
+</html>
